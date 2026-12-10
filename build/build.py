@@ -101,7 +101,7 @@ def compose(glyphs, g, cache):
             bx0 = min(x for x, y in base_px); bx1 = max(x for x, y in base_px)
             mx0 = min(x for x, y in mpx); mx1 = max(x for x, y in mpx)
             dx = (bx0 + bx1 - mx0 - mx1 + 1) // 2 + (nudge[0] if nudge else 0)
-            below = name.endswith("below") or name in ("cedilla", "ogonek")
+            below = name.split(".")[0] in ("cedilla", "ogonek") or name.endswith("below")
             dy = 0 if below else max(y for x, y in base_px) - XTOP
         px |= {(x + dx, y + dy) for x, y in mpx}
     return px, adv
