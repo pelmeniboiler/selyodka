@@ -7,8 +7,6 @@ A pixel serif, 24 pixels to the em: Latin, Cyrillic, Hebrew and Graflect.
 
 ## Specimens
 
-At 48 px, two screen pixels to each of the font's.
-
 ![Latin: The quick brown fox jumps over the lazy dog, with French, German and Spanish pangrams](docs/latin.png)
 
 ![Cyrillic: Russian, Ukrainian and Belarusian pangrams](docs/cyrillic.png)
