@@ -1,0 +1,13 @@
+// Combining accents (2026), for text that spells é as e and U+0301: the same marks as the accented letters
+// are built from, placed on any Latin or Cyrillic letter by the mark feature.
+@ gravecomb U+0300 :top = grave.mark
+@ acutecomb U+0301 :top = acute.mark
+@ circumflexcomb U+0302 :top = circumflex.mark
+@ tildecomb U+0303 :top = tilde.mark
+@ macroncomb U+0304 :top = macron.mark
+@ brevecomb U+0306 :top = breve.mark
+@ dotaccentcomb U+0307 :top = dotaccent.mark
+@ dieresiscomb U+0308 :top = dieresis.mark
+@ ringcomb U+030A :top = ring.mark
+@ caroncomb U+030C :top = caron.mark
+@ cedillacomb U+0327 :bottom = cedilla.mark

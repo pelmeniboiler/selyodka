@@ -16,3 +16,8 @@ _#######
 
 @ space U+0020 U+00A0
 _......
+
+// Joiners and other characters with no width. The joiner is what reaches the 2022 punctuation: [‍! is [ as Wendy drew it.
+@ zwj U+200D
+@ zwnj U+200C
+@ zerowidthspace U+200B U+2060 U+FEFF

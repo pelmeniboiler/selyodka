@@ -1,0 +1,207 @@
+// Hebrew points (2026). Marks have no width: ":below" ones are drawn where they hang under a letter
+// (one pixel clear of the baseline), ":above", ":holam", ":shin" and ":sin" ones where they sit over a
+// 9-pixel letter, ":inside" (dagesh) at the origin. build.py works out where each goes on each letter
+// (anchors in the GPOS mark feature); ANCHORS in build.py moves one by hand.
+// Then the Yiddish digraphs, alef-lamed, and alef-alef-alef (a discretionary ligature, dlig).
+@ sheva U+05B0 :below
+_.
+ .
+ #
+ .
+ #
+
+@ hatafsegol U+05B1 :below
+_.....
+ .....
+ #.#.#
+ .....
+ .#..#
+
+@ hatafpatah U+05B2 :below
+_.....
+ .....
+ ###.#
+ .....
+ ....#
+
+@ hatafqamats U+05B3 :below
+_.....
+ .....
+ ###.#
+ .#...
+ ....#
+
+@ hiriq U+05B4 :below
+_.
+ .
+ #
+
+@ tsere U+05B5 :below
+_...
+ ...
+ #.#
+
+@ segol U+05B6 :below
+_...
+ ...
+ #.#
+ ...
+ .#.
+
+@ patah U+05B7 :below
+_...
+ ...
+ ###
+
+@ qamats U+05B8 :below
+_...
+ ...
+ ###
+ .#.
+
+@ holam U+05B9 :holam
+ #
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+_.
+
+@ holamhaser U+05BA :holam
+ #
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+_.
+
+@ qubuts U+05BB :below
+_.....
+ .....
+ #....
+ ..#..
+ ....#
+
+@ dagesh U+05BC :inside
+_#
+
+@ meteg U+05BD :below
+_.
+ .
+ #
+ #
+
+@ rafe U+05BF :above
+ ###
+ ...
+ ...
+ ...
+ ...
+ ...
+ ...
+ ...
+ ...
+ ...
+_...
+
+@ shindot U+05C1 :shin
+ #
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+_.
+
+@ sindot U+05C2 :sin
+ #
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+ .
+_.
+
+@ qamatsqatan U+05C7 :below
+_...
+ ...
+ ###
+ .#.
+ .#.
+
+@ vav_vav U+05F0
+ ###.###.
+ ..#...#.
+ ..#...#.
+ ..#...#.
+ ..#...#.
+ ..#...#.
+ ..#...#.
+ ..#...#.
+_..#...#.
+
+@ vav_yod U+05F1
+ ###.###.
+ ..#...#.
+ ..#...#.
+ ..#..#..
+ ..#.....
+ ..#.....
+ ..#.....
+ ..#.....
+_..#.....
+
+@ yod_yod U+05F2
+ ###.###.
+ ..#...#.
+ ..#...#.
+ .#...#..
+ ........
+ ........
+ ........
+ ........
+_........
+
+@ alef_lamed U+FB4F
+ #........
+ #........
+ #........
+ #........
+ ##....#..
+ .#....#..
+ ..#..#...
+ ..#.#....
+ ...#.....
+ ..#.#....
+ .#...#...
+ .#....#..
+_##....##.
+
+@ alef_alef_alef
+ ##....##....##....#..
+ .#....##....##....#..
+ ..#..#..#..#..#..#...
+ ..#.#...#.#...#.#....
+ ...#.....#.....#.....
+ ..#.#...#.#...#.#....
+ .#...#.#...#.#...#...
+ .#....##....##....#..
+_##....##....##....##.
