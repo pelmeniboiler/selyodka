@@ -1,12 +1,7 @@
 # Selyodka
 
-A pixel serif, 24 pixels to the em: Latin (with Latin-1, Win-1252 punctuation and SLUG's
-letters), Cyrillic (Russian, Ukrainian, Belarusian), Hebrew and Graflect.
+A pixel serif, 24 pixels to the em: Latin, Cyrillic, Hebrew and Graflect.
 
-Wendy drew the Latin in Fony in 2022: her first font. In 2026 Claude read those pixels back out of
-the old TTF (the Fony file was gone), fixed what was broken around them, and drew the rest in their
-manner. The 2022 drawings come through unchanged (`build/check-2022.py` proves it), apart from one
-column of space added to the right of the letters whose serifs touched.
 
 **Licence: CC0 1.0.** No rights reserved; use it for anything (LICENSE).
 
