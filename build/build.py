@@ -18,6 +18,7 @@ from pathlib import Path
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont, newTable
+from fontTools.misc.timeTools import timestampFromString
 from fontTools.ttLib.tables import ttProgram
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +26,7 @@ PX = 50
 UPM = 24 * PX
 ASCENT, DESCENT = 20, 4          # pixels above and below the baseline: a 24-pixel line
 VERSION = "2.000"
+RELEASED = "Thu Dec 10 00:00:00 2026"   # head.created / modified
 
 FAMILY = "Selyodka"
 NAMES = {
@@ -218,6 +220,9 @@ def main():
     font = fb.font
     font["head"].fontRevision = float(VERSION)
     font["head"].flags |= 1 << 3  # integer ppem: keep pixels whole
+    # A fixed date, so the same sources always make the same bytes (CI checks dist/ against them).
+    stamp = timestampFromString(RELEASED)
+    font["head"].created = font["head"].modified = stamp
     # Smart dropout control: thin stems never vanish at small sizes.
     font["prep"] = newTable("prep")
     font["prep"].program = ttProgram.Program()
@@ -230,10 +235,12 @@ def main():
     font["OS/2"].recalcCodePageRanges(font)
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
+    font.recalcTimestamp = False
     font.save(out / "Selyodka.ttf")
-    font = TTFont(out / "Selyodka.ttf")
+    font = TTFont(out / "Selyodka.ttf", recalcTimestamp=False)
     font.flavor = "woff2"
     font.save(out / "Selyodka.woff2")
+    (out / "Selyodka-LICENSE.txt").write_text((ROOT / "LICENSE").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"{len(order)} glyphs, {len(cmap)} characters -> dist/Selyodka.ttf, dist/Selyodka.woff2")
 
 
