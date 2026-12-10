@@ -10,6 +10,18 @@ column of space added to the right of the letters whose serifs touched.
 
 **Licence: CC0 1.0.** No rights reserved; use it for anything (LICENSE).
 
+## Specimens
+
+At 48 px, two screen pixels to each of the font's.
+
+![Latin: The quick brown fox jumps over the lazy dog, with French, German and Spanish pangrams](docs/latin.png)
+
+![Cyrillic: Russian, Ukrainian and Belarusian pangrams](docs/cyrillic.png)
+
+![Hebrew: דג סקרן שט בים מאוכזב ולפתע מצא חברה](docs/hebrew.png)
+
+![Graflect: the quick brown fox jumps over the lazy dog, and the same in SLUG](docs/graflect.png)
+
 ## Files
 
 - `sources/*.txt`: every glyph as a grid of pixels. `#` is ink, `.` is empty, the grid's width is the
@@ -18,6 +30,7 @@ column of space added to the right of the letters whose serifs touched.
 - `build/build.py`: makes `dist/Selyodka.ttf` and `dist/Selyodka.woff2` (needs `pip install fonttools brotli`).
 - `build/show.py FILE glyph …` and `build/showfont.py 'text'`: print glyphs in the terminal.
 - `test/specimen.py`: writes `test/specimen.html`, every script at 24 and 48 px.
+- `docs/*.png`: the specimens above (Chromium screenshots of `dist/Selyodka.woff2`).
 - `reference/selyodka-2022.txt`: the 2022 drawings as found; `build/extract.py` read them out.
 
 ## Sizes
