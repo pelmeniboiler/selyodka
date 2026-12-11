@@ -34,7 +34,7 @@ A pixel serif, 24 pixels to the em: Latin, Cyrillic, Hebrew and Graflect.
 - **Hebrew points**: every vowel point, dagesh, shin and sin dots, holam, rafe, meteg and qamats qatan,
   placed on each letter by the `mark` feature.
 - **Combining accents** (U+0300…) go on any Latin or Cyrillic letter.
-- **Ligatures**: fi fl ff ffi ffl (`liga`, on by default); st, ct, and in Hebrew alef-lamed, װ ױ ײ from
+- **Ligatures**: fi fl ff ffi ffl (`liga`, on by default); st, ct, a curly q and y (also `swsh` alone), and in Hebrew alef-lamed, װ ױ ײ from
   their two letters and alef-alef-alef (`dlig`: `font-variant-ligatures: discretionary-ligatures`).
 - **The ShZh**, Wendy's mark: Ш, a zero-width joiner and Ж (`rlig`, always on).
 - **Coding ligatures** (`calt`, on by default; `font-feature-settings: "calt" 0` turns them off):
