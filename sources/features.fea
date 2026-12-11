@@ -14,17 +14,25 @@ feature liga {
     sub f l by f_l;
 } liga;
 
-# When asked for (font-variant-ligatures: discretionary-ligatures): st, ct; in Hebrew alef-lamed,
+# When asked for (font-variant-ligatures: discretionary-ligatures): st, ct, the curly q and y; in Hebrew alef-lamed,
 # the Yiddish digraphs, and alef-alef-alef.
 feature dlig {
     sub s t by s_t;
     sub c t by c_t;
+    sub q by q.swsh;
+    sub y by y.swsh;
     sub alef alef alef by alef_alef_alef;
     sub alef lamed by alef_lamed;
     sub vav vav by vav_vav;
     sub vav yod by vav_yod;
     sub yod yod by yod_yod;
 } dlig;
+
+# The curly q and y on their own.
+feature swsh {
+    sub q by q.swsh;
+    sub y by y.swsh;
+} swsh;
 
 # Wendy's mark, the ShZh: Ш, a zero-width joiner, Ж (as her site's ShZh font has it).
 feature rlig {
