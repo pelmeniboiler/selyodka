@@ -1,15 +1,15 @@
 // Hebrew, drawn by Claude in 2026: letters stand 9 pixels tall, lamed rises to the capitals,
 // the final forms and qof drop 4 below the baseline.
 @ alef U+05D0
- .....#..
+ #....#..
  #....#..
  .#...#..
- ..#.#...
  ..##....
  .#..#...
- .#...#..
- .#....#.
-_..##....
+ #....#..
+ #....#..
+ #.....#.
+_.##...#.
 
 @ bet U+05D1
  ######...
