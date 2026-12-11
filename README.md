@@ -23,7 +23,7 @@ A pixel serif, 24 pixels to the em: Latin, Cyrillic, Hebrew and Graflect.
 
 ![Hebrew points: מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה, חֲלוֹם עֳנִי קֻמְקוּם שׂוּם אֱמֶת](docs/nikud.png)
 
-![Ligatures: office fluffy waffle first act; אל װ ױ ײ אאא](docs/ligatures.png)
+![Ligatures: office fluffy waffle first act; אלה װ ױ ײ אאא; the ShZh](docs/ligatures.png)
 
 ![Coding ligatures: -> <- <-> => <= >= != == === |> :: // ++ -->](docs/code.png)
 
@@ -36,6 +36,7 @@ A pixel serif, 24 pixels to the em: Latin, Cyrillic, Hebrew and Graflect.
 - **Combining accents** (U+0300…) go on any Latin or Cyrillic letter.
 - **Ligatures**: fi fl ff ffi ffl (`liga`, on by default); st, ct, and in Hebrew alef-lamed, װ ױ ײ from
   their two letters and alef-alef-alef (`dlig`: `font-variant-ligatures: discretionary-ligatures`).
+- **The ShZh**, Wendy's mark: Ш, a zero-width joiner and Ж (`rlig`, always on).
 - **Coding ligatures** (`calt`, on by default; `font-feature-settings: "calt" 0` turns them off):
   `->` `<-` `<->` `=>` `<=>` `<=` `>=` `!=` `==` `===` `!==` `-->` `<--` `<<` `>>` `::` `||` `//` `++` `|>` `<|`.
   Most are the arrows and maths they stand for (→ ⇒ ≤ ≠ ≡ …), which the font also has as characters.

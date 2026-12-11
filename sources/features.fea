@@ -26,6 +26,11 @@ feature dlig {
     sub yod yod by yod_yod;
 } dlig;
 
+# Wendy's mark, the ShZh: Ш, a zero-width joiner, Ж (as her site's ShZh font has it).
+feature rlig {
+    sub uni0428 zwj uni0416 by shzh;
+} rlig;
+
 # Coding ligatures, on by default (font-feature-settings: "calt" 0 turns them off).
 # Most are the arrows and maths they stand for.
 feature calt {
