@@ -8,4 +8,4 @@
 
 ![Graflect: the quick brown fox jumps over the lazy dog, and the same in SLUG](docs/graflect.png)
 
-[About Selyodka, on the blog](https://pelmeniboiler.github.io/blog/selyodka/en/)
+[Read more here](https://pelmeniboiler.github.io/blog/selyodka/en/)
