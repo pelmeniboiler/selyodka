@@ -1,0 +1,58 @@
+# Selyodka's ligatures, by hand. build/build.py adds the rest: ccmp and ss01 (Wendy's 2022 punctuation),
+# mark (where the Hebrew points and the combining accents go) and GDEF.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem cyrl dflt;
+languagesystem hebr dflt;
+
+# Latin ligatures, on by default.
+feature liga {
+    sub f f i by f_f_i;
+    sub f f l by f_f_l;
+    sub f f by f_f;
+    sub f i by f_i;
+    sub f l by f_l;
+} liga;
+
+# When asked for (font-variant-ligatures: discretionary-ligatures): st, ct; in Hebrew alef-lamed,
+# the Yiddish digraphs, and alef-alef-alef.
+feature dlig {
+    sub s t by s_t;
+    sub c t by c_t;
+    sub alef alef alef by alef_alef_alef;
+    sub alef lamed by alef_lamed;
+    sub vav vav by vav_vav;
+    sub vav yod by vav_yod;
+    sub yod yod by yod_yod;
+} dlig;
+
+# Wendy's mark, the ShZh: Ш, a zero-width joiner, Ж (as her site's ShZh font has it).
+feature rlig {
+    sub uni0428 zwj uni0416 by shzh;
+} rlig;
+
+# Coding ligatures, on by default (font-feature-settings: "calt" 0 turns them off).
+# Most are the arrows and maths they stand for.
+feature calt {
+    sub hyphen hyphen greater by longarrowright;
+    sub less hyphen hyphen by longarrowleft;
+    sub less hyphen greater by arrowboth;
+    sub hyphen greater by arrowright;
+    sub less hyphen by arrowleft;
+    sub less equal greater by arrowdblboth;
+    sub equal greater by arrowdblright;
+    sub less equal by lessequal;
+    sub greater equal by greaterequal;
+    sub exclam equal equal by notidentical;
+    sub exclam equal by notequal;
+    sub equal equal equal by equivalence;
+    sub equal equal by equal_equal.code;
+    sub less less by muchless;
+    sub greater greater by muchgreater;
+    sub colon colon by colon_colon.code;
+    sub bar bar by bar_bar.code;
+    sub slash slash by slash_slash.code;
+    sub plus plus by plus_plus.code;
+    sub bar greater by bar_greater.code;
+    sub less bar by less_bar.code;
+} calt;
