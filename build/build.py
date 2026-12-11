@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PX = 50
 UPM = 24 * PX
 ASCENT, DESCENT = 20, 4          # pixels above and below the baseline: a 24-pixel line
-VERSION = "2.100"
+VERSION = "2.101"
 RELEASED = "Thu Dec 10 00:00:00 2026"   # head.created / modified
 
 FAMILY = "Selyodka"
