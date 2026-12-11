@@ -1,0 +1,31 @@
+# When a release is published, build the font from the sources at its tag, check it, and attach
+# dist/Selyodka.ttf, dist/Selyodka.woff2 and dist/Selyodka-LICENSE.txt to the release, so the
+# files can be downloaded from the release page. (dist/ is committed too: the website takes it
+# from the tag through jsDelivr, so the tag already holds the built font.)
+name: release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:          # or by hand, for a release that's already out (Actions → release → Run workflow)
+    inputs:
+      tag: { description: 'The release tag, e.g. v2.100', required: true }
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.release.tag_name || inputs.tag }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install fonttools brotli fontbakery
+      - run: python3 build/build.py
+      - name: dist/ matches the sources
+        run: git diff --exit-code -- dist/
+      - run: fontbakery check-universal dist/Selyodka.ttf -l FAIL
+      - name: Attach the font to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" dist/Selyodka.ttf dist/Selyodka.woff2 dist/Selyodka-LICENSE.txt --clobber --repo "$GITHUB_REPOSITORY"
