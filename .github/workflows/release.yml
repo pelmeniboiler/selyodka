@@ -1,4 +1,4 @@
-# When a release is published, build the font from the sources at its tag, check it, and attach
+# Releases make themselves on each merge to main (build.yml). This is for one published by hand: when it is published, build the font from the sources at its tag, check it, and attach
 # dist/Selyodka.ttf, dist/Selyodka.woff2 and dist/Selyodka-LICENSE.txt to the release, so the
 # files can be downloaded from the release page. (dist/ is committed too: the website takes it
 # from the tag through jsDelivr, so the tag already holds the built font.)

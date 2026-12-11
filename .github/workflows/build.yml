@@ -1,12 +1,27 @@
 # Builds the font from sources/ on every push and pull request, and fails if dist/ isn't what the sources make,
 # or if fontbakery finds a FAIL. dist/ is committed: the website takes it from each release through jsDelivr.
+#
+# A push to main releases itself, the way CLAUDE and Standard do: if the font (dist/) differs from the latest
+# release's, the next version is set in build/build.py (2.100 → 2.101), the font is built as that version and
+# committed, tagged vX.YYY and published as a release with Selyodka.ttf, .woff2 and the licence attached.
+# pelmeniboiler.github.io takes the latest release at its next build. Any release still without its files
+# (v2.000 and v2.100 were published by hand) gets them from its tag.
 name: build
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install fonttools brotli fontbakery
@@ -14,3 +29,40 @@ jobs:
       - name: dist/ matches the sources
         run: git diff --exit-code -- dist/
       - run: fontbakery check-universal dist/Selyodka.ttf -l FAIL
+      - uses: actions/upload-artifact@v4
+        with: { name: Selyodka, path: dist/ }
+
+      - name: Tag and release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          files="dist/Selyodka.ttf dist/Selyodka.woff2 dist/Selyodka-LICENSE.txt"
+          last=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          # A release when what makes the font (its sources, the build, the licence) changed since the last one.
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- sources/ build/build.py LICENSE; then
+            echo "The font is unchanged since $last: no release."
+          else
+            v=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' build/build.py)
+            if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+              v=$(python3 -c "import sys; a, b = sys.argv[1].lstrip('v').split('.'); print(f'{a}.{int(b) + 1:03d}')" "$last")
+              sed -i "s/^VERSION = \".*\"/VERSION = \"$v\"/" build/build.py
+              python3 build/build.py
+              fontbakery check-universal dist/Selyodka.ttf -l FAIL
+              git add build/build.py dist
+              git commit -m "Selyodka $v: built from ${GITHUB_SHA::7}"
+            fi
+            git tag "v$v"
+            git push origin HEAD:main "v$v"
+            gh release create "v$v" $files --title "Selyodka $v" --notes "Built from ${GITHUB_SHA::7}. $(git log -1 --format=%s "$GITHUB_SHA")"
+          fi
+          # Releases published by hand before this workflow have no files: attach the ones committed at their tag.
+          for t in $(gh release list --limit 100 --json tagName --jq '.[].tagName'); do
+            if [ "$(gh release view "$t" --json assets --jq '.assets | length')" = 0 ]; then
+              d=$(mktemp -d)
+              for f in $files; do git show "$t:$f" > "$d/$(basename "$f")"; done
+              gh release upload "$t" "$d"/* --clobber
+            fi
+          done
