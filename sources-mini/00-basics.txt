@@ -1,0 +1,15 @@
+// Selyodka Mini (2026): Selyodka drawn again for small text, 16 pixels to the em. The basics.
+@ .notdef
+ #####.
+ #...#.
+ #...#.
+ #...#.
+ #...#.
+ #...#.
+ #...#.
+ #...#.
+_#####.
+
+@ space U+0020 U+00A0
+_....
+
