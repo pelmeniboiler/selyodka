@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>Selyodka: every glyph, every style</title><style>
+@font-face{font-family:Sel;src:url(../dist/Selyodka.woff2)}
+@font-face{font-family:Sel;font-weight:bold;src:url(../dist/Selyodka-Bold.woff2)}
+@font-face{font-family:Sel;font-style:italic;src:url(../dist/Selyodka-Italic.woff2)}
+@font-face{font-family:Sel;font-weight:bold;font-style:italic;src:url(../dist/Selyodka-BoldItalic.woff2)}
+@font-face{font-family:Mini;src:url(../dist/SelyodkaMini.woff2)}
+@font-face{font-family:Mini;font-weight:bold;src:url(../dist/SelyodkaMini-Bold.woff2)}
+body{margin:8px;background:#fff;width:1400px;font-synthesis:none}
+div{font-family:Sel;font-size:48px;line-height:56px;word-break:break-all}
+</style><script>
+const q = new URLSearchParams(location.search);
+const fam = q.get('f') || 'Sel', w = q.get('w') || 'normal', st = q.get('s') || 'normal', size = q.get('px') || 48;
+const ranges = (q.get('r') || '21-7e,a1-17f,400-45f,490-491,5d0-5ea,5f0-5f4,2010-2044,20aa-20ac,2190-2193,2713-2717,250-2af,370-3c9,3040-30ff,2318-23ce').split(',');
+let t = '';
+for (const r of ranges) { const [a, b] = r.split('-').map(h => parseInt(h, 16)); for (let c = a; c <= (b || a); c++) t += String.fromCodePoint(c); }
+document.write(`<div style="font-family:${fam};font-weight:${w};font-style:${st};font-size:${size}px;line-height:${size * 7 / 6}px">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`);
+</script>

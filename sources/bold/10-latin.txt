@@ -1,0 +1,9 @@
+// Bold letters drawn by hand where the rule (one pixel wider, build/build.py) makes a muddle.
+@ w
+ ####..####.
+ .##....##..
+ .##....##..
+ .##.##.##..
+ .##.##.##..
+ .###..###..
+_..##..##...

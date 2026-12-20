@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><title>Selyodka: every style</title><style>
+@font-face{font-family:Sel;src:url(../dist/Selyodka.woff2)}
+@font-face{font-family:Sel;font-weight:bold;src:url(../dist/Selyodka-Bold.woff2)}
+@font-face{font-family:Sel;font-style:italic;src:url(../dist/Selyodka-Italic.woff2)}
+@font-face{font-family:Sel;font-weight:bold;font-style:italic;src:url(../dist/Selyodka-BoldItalic.woff2)}
+@font-face{font-family:Mini;src:url(../dist/SelyodkaMini.woff2)}
+@font-face{font-family:Mini;font-weight:bold;src:url(../dist/SelyodkaMini-Bold.woff2)}
+@font-face{font-family:Mini;font-style:italic;src:url(../dist/SelyodkaMini-Italic.woff2)}
+@font-face{font-family:Mini;font-weight:bold;font-style:italic;src:url(../dist/SelyodkaMini-BoldItalic.woff2)}
+body{margin:16px;background:#fff;color:#000;width:1100px;font-synthesis:none}
+.s{font-family:Sel;font-size:24px}.m{font-family:Mini;font-size:16px}
+p{margin:0}.l{font:12px sans-serif;color:#666;margin-top:10px}
+</style>
+<script>
+const T = [
+  'The quick brown fox jumps over the lazy dog. 0123456789',
+  'Größe, café, naïve, Ærø — “quotes” «guillemets» … 5 € ½ ¼',
+  'Съешь же ещё этих мягких французских булок, да выпей чаю.',
+  'דג סקרן שט בים מאוכזב ולפתע מצא חברה',
+  'בְּרֵאשִׁית בָּרָא, שָׁלוֹם עוֹלָם, וּבַיּוֹם',
+];
+const S = [['normal','normal','Regular'],['bold','normal','Bold'],['normal','italic','Italic'],['bold','italic','Bold Italic']];
+for (const [c, sz] of [['s', 'Selyodka 24 px'], ['m', 'Selyodka Mini 16 px']]) {
+  document.write(`<div class=l>${sz}</div>`);
+  for (const [w, st, name] of S) {
+    document.write(`<div class=l>${name}</div>`);
+    for (const t of T) document.write(`<p class=${c} dir=auto style="font-weight:${w};font-style:${st}">${t}</p>`);
+  }
+}
+</script>
