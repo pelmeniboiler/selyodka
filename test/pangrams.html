@@ -1,9 +1,10 @@
-<!doctype html><meta charset=utf-8><title>Selyodka pangrams</title><style>
+<!doctype html><!-- test/features.js adds every character the font maps (test/inventory.js) under each script's pangrams. --><meta charset=utf-8><title>Selyodka pangrams</title><style>
 @font-face{font-family:Sel;src:url(../dist/Selyodka.woff2)}
 body{margin:0;background:#fff;color:#000;font-family:Sel;width:880px}
 section{padding:24px 24px 0;overflow:hidden} 
 p{margin:0 0 24px;font-size:48px;line-height:48px} .l{font-size:24px;line-height:24px;margin-bottom:0}
 .rtl{direction:rtl}
+.inv{word-break:break-all;white-space:pre-wrap;letter-spacing:4px;font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 </style>
 <section id=latin><div class=l>English</div><p>The quick brown fox jumps over the lazy dog. 0123456789</p>
 <div class=l>French</div><p>Portez ce vieux whisky au juge blond qui fume.</p>
