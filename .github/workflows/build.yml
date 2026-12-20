@@ -3,7 +3,7 @@
 #
 # A push to main releases itself, the way CLAUDE and Standard do: if the font (dist/) differs from the latest
 # release's, the next version is set in build/build.py (2.100 → 2.101), the font is built as that version and
-# committed, tagged vX.YYY and published as a release with Selyodka.ttf, .woff2 and the licence attached.
+# committed, tagged vX.YYY and published as a release with every style of Selyodka and Selyodka Mini (.ttf, .woff2) and the licence attached.
 # pelmeniboiler.github.io takes the latest release at its next build. Any release still without its files
 # (v2.000 and v2.100 were published by hand) gets them from its tag.
 name: build
@@ -28,7 +28,7 @@ jobs:
       - run: python3 build/build.py
       - name: dist/ matches the sources
         run: git diff --exit-code -- dist/
-      - run: fontbakery check-universal dist/Selyodka.ttf -l FAIL
+      - run: fontbakery check-universal dist/Selyodka.ttf dist/Selyodka-*.ttf -l FAIL && fontbakery check-universal dist/SelyodkaMini*.ttf -l FAIL
       - uses: actions/upload-artifact@v4
         with: { name: Selyodka, path: dist/ }
 
@@ -39,10 +39,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          files="dist/Selyodka.ttf dist/Selyodka.woff2 dist/Selyodka-LICENSE.txt"
+          files="$(ls dist/*.ttf dist/*.woff2) dist/Selyodka-LICENSE.txt"
           last=$(git tag -l 'v*' --sort=-v:refname | head -1)
           # A release when what makes the font (its sources, the build, the licence) changed since the last one.
-          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- sources/ build/build.py LICENSE; then
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- sources/ sources-mini/ build/build.py LICENSE; then
             echo "The font is unchanged since $last: no release."
           else
             v=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' build/build.py)
@@ -50,7 +50,7 @@ jobs:
               v=$(python3 -c "import sys; a, b = sys.argv[1].lstrip('v').split('.'); print(f'{a}.{int(b) + 1:03d}')" "$last")
               sed -i "s/^VERSION = \".*\"/VERSION = \"$v\"/" build/build.py
               python3 build/build.py
-              fontbakery check-universal dist/Selyodka.ttf -l FAIL
+              fontbakery check-universal dist/Selyodka.ttf dist/Selyodka-*.ttf -l FAIL && fontbakery check-universal dist/SelyodkaMini*.ttf -l FAIL
               git add build/build.py dist
               git commit -m "Selyodka $v: built from ${GITHUB_SHA::7}"
             fi

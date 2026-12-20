@@ -46,10 +46,12 @@ SIZES = {
     "regular": dict(PX=50, EM=24, ASCENT=18, DESCENT=4, WIN_ASCENT=20, WIN_DESCENT=4, XTOP=6, HEBREW_TOP=10),
     "mini": dict(PX=75, EM=16, ASCENT=12, DESCENT=3, WIN_ASCENT=13, WIN_DESCENT=3, XTOP=4, HEBREW_TOP=6),
 }
+FAMILIES = {"regular": "Selyodka", "mini": "Selyodka Mini"}
 PX, ASCENT, DESCENT, WIN_ASCENT, WIN_DESCENT, XTOP, HEBREW_TOP = 50, 18, 4, 20, 4, 6, 10
 BOLD = False
+MINI = False
 SLOPE = 5                         # italic: one pixel right every SLOPE rows
-VERSION = "2.102"
+VERSION = "2.200"
 RELEASED = "Thu Dec 10 00:00:00 2026"   # head.created / modified
 
 FAMILY = "Selyodka"
@@ -222,7 +224,20 @@ ANCHORS_BY_SIZE = {"regular": {
     ("yod_yod", "inside"): (4, 8),
     ("vav_vav", "inside"): (0, 5),
     ("vav_yod", "inside"): (0, 5),
-}, "mini": {}}
+}, "mini": {
+    ("qof", "below"): (3, 0),
+    ("finalkaf", "below"): (2, 4),
+    ("finalnun", "below"): (0, 0),
+    ("vav", "inside"): (0, 3),
+    ("zayin", "inside"): (0, 3),
+    ("nun", "inside"): (0, 3),
+    ("yod", "inside"): (0, 5),
+    ("finalnun", "inside"): (0, 3),
+    ("gimel", "inside"): (0, 3),
+    ("yod_yod", "inside"): (3, 5),
+    ("vav_vav", "inside"): (0, 3),
+    ("vav_yod", "inside"): (0, 3),
+}}
 ANCHORS = ANCHORS_BY_SIZE["regular"]
 
 
@@ -235,18 +250,25 @@ def hebrew_anchors(name, px, cls, mark_px):
     if cls == "below":
         return cx, 0
     if cls == "inside":
-        best = None
-        for y in range(1, HEBREW_TOP):
-            for x in range(bx0 + 1, bx1):
-                if any((x + i, y + j) in px for i in (-1, 0, 1) for j in (-1, 0, 1)):
-                    continue
-                left = any((i, y) in px for i in range(bx0, x)); right = any((i, y) in px for i in range(x + 1, bx1 + 1))
-                up = any((x, j) in px for j in range(y + 1, 21)); down = any((x, j) in px for j in range(-4, y))
-                if not ((left and right) or (up and (left or right or down))):
-                    continue
-                d = abs(2 * x - bx0 - bx1) + abs(y - HEBREW_TOP // 2) * 2
-                if best is None or d < best[0]:
-                    best = (d, x, y)
+        # a pixel with nothing round it; in the Mini's small letters, one with nothing beside, above or below it
+        tries = [(-1, 0, 1)] + ([(0,)] if MINI else [])
+        for near in tries:
+            best = None
+            for y in range(1, HEBREW_TOP):
+                for x in range(bx0 + 1, bx1):
+                    if any((x + i, y + j) in px for i in near for j in near):
+                        continue
+                    if len(near) == 1 and any(q in px for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
+                        continue
+                    left = any((i, y) in px for i in range(bx0, x)); right = any((i, y) in px for i in range(x + 1, bx1 + 1))
+                    up = any((x, j) in px for j in range(y + 1, 21)); down = any((x, j) in px for j in range(-4, y))
+                    if not ((left and right) or (up and (left or right or down))):
+                        continue
+                    d = abs(2 * x - bx0 - bx1) + abs(y - HEBREW_TOP // 2) * 2
+                    if best is None or d < best[0]:
+                        best = (d, x, y)
+            if best is not None:
+                break
         if best is None and BOLD:     # the bold's wider strokes can fill the hollow: the middle, then
             return cx, HEBREW_TOP // 2
         if best is None:
@@ -279,9 +301,10 @@ def features(glyphs, order, cache, italic=False, extra=""):
     hand = "\n".join(l for l in hand.splitlines() if not l.startswith("languagesystem")) + "\n"
     fea = [head]
     olds = [n for n in order if n.endswith(".2022") and n[:-5] in glyphs]
-    fea.append("feature ccmp {\n    # Wendy's 2022 drawing of a mark: the character, a zero-width joiner and !\n"
-               + "".join(f"    sub {n[:-5]} zwj exclam by {n};\n" for n in olds)
-               + "    sub i' @TOPMARKS by dotlessi;\n} ccmp;\n")
+    if "dotlessi" in glyphs:
+        fea.append("feature ccmp {\n    # Wendy's 2022 drawing of a mark: the character, a zero-width joiner and !\n"
+                   + "".join(f"    sub {n[:-5]} zwj exclam by {n};\n" for n in olds)
+                   + "    sub i' @TOPMARKS by dotlessi;\n} ccmp;\n")
     if olds:
         fea.append('feature ss01 {\n    featureNames { name "Wendy\'s 2022 punctuation"; };\n'
                    + "".join(f"    sub {n[:-5]} by {n};\n" for n in olds) + "} ss01;\n")
@@ -356,6 +379,8 @@ def slant(px):
 def tabular(glyphs, order, cache):
     """digit.tnum: each digit centred in the widest digit's advance (font-variant-numeric: tabular-nums)."""
     digits = [n for n in DIGITS if n in cache]
+    if not digits:
+        return ""
     width = max(cache[n][1] for n in digits)
     for n in digits:
         px, adv = cache[n]
@@ -379,6 +404,9 @@ def configure(size):
     ANCHORS = ANCHORS_BY_SIZE[size]
 
 
+MINI_LEAVES_OUT = ("50-graflect", "61-greek", "63-capitals")   # not drawn small (yet)
+
+
 def sources(size, bold):
     """-> glyphs, order. The Mini: sources-mini/ drawn over the recipes of sources/ (a drawn glyph that the Mini
     doesn't draw again is left out, and so is every glyph made from one)."""
@@ -391,10 +419,15 @@ def sources(size, bold):
         glyphs, order = {}, []
         for n in border:
             g = base[n]
+            if g["where"].startswith(MINI_LEAVES_OUT):
+                continue
             if n in mini:
                 glyphs[n] = mini[n]
-            elif g["recipe"] or not g["rows"] and n in ("zwj", "zwnj", "zerowidthspace"):
+            elif g["recipe"] or not g["rows"]:
                 glyphs[n] = g
+            elif not any("#" in r for r in g["rows"]):     # a space: two thirds as wide
+                w = round((len(g["rows"][0]) - 1) * 2 / 3)
+                glyphs[n] = dict(g, rows=["_" + "." * w])
             else:
                 continue
             order.append(n)
@@ -409,6 +442,14 @@ def sources(size, bold):
                 parts = [t.strip().partition("@")[0] for t in glyphs[n]["recipe"].split("+")] if glyphs[n]["recipe"] else []
                 if any(p not in glyphs for p in parts):
                     del glyphs[n]; order.remove(n); changed = True
+        # and a letter whose other case the Mini doesn't have
+        have = {c for n in order for c in glyphs[n]["cps"]}
+        for n in list(order):
+            cps = glyphs[n]["cps"]
+            if len(cps) == 1 and chr(cps[0]).isalpha():
+                other = chr(cps[0]).swapcase()
+                if len(other) == 1 and other != chr(cps[0]) and ord(other) not in have and not (0x1E00 <= ord(other) <= 0x1EFF):
+                    del glyphs[n]; order.remove(n)
         main_dir = ROOT / "sources-mini"
     if bold:
         drawn, _ = load(sorted((main_dir / "bold").glob("*.txt")))
@@ -442,9 +483,9 @@ STYLES = [  # (file name, family, subfamily, weight, bold, italic)
 def build(size, style):
     tag, sub, weight, bold, italic = style
     configure(size)
-    global BOLD
-    BOLD = bold
-    family = FAMILY if size == "regular" else FAMILY + " Mini"
+    global BOLD, MINI
+    BOLD, MINI = bold, size == "mini"
+    family = FAMILIES[size]
     ps = family.replace(" ", "")
     glyphs, order = sources(size, bold)
     cache = {}
@@ -499,8 +540,8 @@ def build(size, style):
     if names[4] == family:
         names[4] = f"{family} Regular"
     fb.setupNameTable({k: v for k, v in names.items() if k != 0} | {"copyright": names[0]}, mac=False)
-    xh = max(y for x, y in cache["x"][0]) + 1
-    cap = max(y for x, y in cache["H"][0]) + 1
+    xh = max(y for x, y in cache["x"][0]) + 1 if "x" in cache else 0
+    cap = max(y for x, y in cache["H"][0]) + 1 if "H" in cache else 0
     fs = (0x20 if bold else 0) | (0x01 if italic else 0) | (0x40 if not bold and not italic else 0) | 0x80
     fb.setupOS2(
         version=4, achVendID="NONE", usWeightClass=weight, usWidthClass=5, fsType=0,
@@ -510,7 +551,7 @@ def build(size, style):
         sxHeight=xh * PX, sCapHeight=cap * PX,
         ySubscriptXSize=600, ySubscriptYSize=600, ySubscriptYOffset=150,
         ySuperscriptXSize=600, ySuperscriptYSize=600, ySuperscriptYOffset=400,
-        yStrikeoutSize=PX, yStrikeoutPosition=(4 if size == "regular" else 3) * PX,
+        yStrikeoutSize=PX, yStrikeoutPosition=(4 if PX == 50 else 3) * PX,
     )
     fb.setupPost(underlinePosition=-2 * PX, underlineThickness=PX,
                  italicAngle=-math.degrees(math.atan(1 / SLOPE)) if italic else 0)
@@ -518,6 +559,12 @@ def build(size, style):
     font["head"].macStyle = (1 if bold else 0) | (2 if italic else 0)
     if italic:
         font["hhea"].caretSlopeRise, font["hhea"].caretSlopeRun = SLOPE, 1
+    from fontTools.otlLib.builder import buildStatTable
+    # STAT: where this one font sits on the family's two axes
+    w = dict(value=weight, name="Bold") if bold else dict(value=400, name="Regular", flags=0x2, linkedValue=700)
+    it = dict(value=1, name="Italic") if italic else dict(value=0, name="Roman", flags=0x2, linkedValue=1)
+    buildStatTable(font, [dict(tag="wght", name="Weight", values=[w]), dict(tag="ital", name="Italic", values=[it])],
+                   macNames=False)
     fea = features(glyphs, order, cache, italic, extra)
     if "--fea" in sys.argv:
         (ROOT / "build" / f"features.{ps}-{tag}.fea").write_text(fea, encoding="utf-8")
